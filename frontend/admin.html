@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – ShopEase</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main class="section" style="padding-top: 28px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Admin Control Center</h1>
+          <p class="section-subtitle">Manage inventory, monitor customer orders, and review store analytics</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="open-add-product-btn">+ Add New Product</button>
+      </div>
+
+      <div id="admin-guard-msg"></div>
+
+      <div id="admin-dashboard-content" style="display: none;">
+        <!-- KPI Cards -->
+        <div class="stats-grid" id="admin-stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Sales Revenue</div>
+            <div class="stat-value" id="stat-sales">$0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Orders</div>
+            <div class="stat-value" id="stat-orders">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active / Pending Orders</div>
+            <div class="stat-value" id="stat-pending">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Products / Customers</div>
+            <div class="stat-value" id="stat-catalog">0 / 0</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="products">Products Management</button>
+          <button type="button" class="tab-btn" data-tab="orders">Customer Orders</button>
+          <button type="button" class="tab-btn" data-tab="users">Registered Users</button>
+        </div>
+
+        <!-- Tab Panels -->
+        <section id="tab-products" class="panel">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Discount</th>
+                  <th>Stock</th>
+                  <th>Rating</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-orders" class="panel" style="display: none;">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-users" class="panel" style="display: none;">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="modal-backdrop" id="product-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="product-modal-title">Add New Product</h2>
+        <button type="button" class="modal-close" id="close-product-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="product-form">
+        <input type="hidden" id="prod-id" />
+        <div class="form-group">
+          <label for="prod-name">Product Name</label>
+          <input type="text" id="prod-name" class="form-control" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="prod-category">Category</label>
+            <select id="prod-category" class="form-select" required>
+              <option value="Electronics">Electronics</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Home & Living">Home & Living</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Beauty & Health">Beauty & Health</option>
+              <option value="Sports & Fitness">Sports & Fitness</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prod-brand">Brand</label>
+            <input type="text" id="prod-brand" class="form-control" value="ShopEase Select" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="prod-price">Price ($)</label>
+            <input type="number" id="prod-price" class="form-control" step="0.01" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="prod-discount">Discount (%)</label>
+            <input type="number" id="prod-discount" class="form-control" min="0" max="90" value="0" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="prod-stock">Stock Quantity</label>
+            <input type="number" id="prod-stock" class="form-control" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="prod-rating">Rating (0 - 5)</label>
+            <input type="number" id="prod-rating" class="form-control" step="0.1" min="0" max="5" value="4.5" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="prod-image">Image Path / URL</label>
+          <input type="text" id="prod-image" class="form-control" value="/assets/images/headphones.svg" required />
+        </div>
+        <div class="form-group">
+          <label for="prod-description">Description</label>
+          <textarea id="prod-description" class="form-control" rows="3" required></textarea>
+        </div>
+        <div style="display: flex; gap: 18px; margin-bottom: 18px;">
+          <label style="display: flex; align-items: center; gap: 6px; font-weight: 600;">
+            <input type="checkbox" id="prod-featured" /> Featured
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; font-weight: 600;">
+            <input type="checkbox" id="prod-trending" /> Trending
+          </label>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-outline" id="cancel-product-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-product-btn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

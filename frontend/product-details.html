@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details – ShopEase</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main class="section" style="padding-top: 28px;">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="products.html">Products</a>
+        <span>/</span>
+        <span id="breadcrumb-name">Loading...</span>
+      </div>
+
+      <div id="product-detail-container">
+        <div class="spinner"></div>
+      </div>
+
+      <section class="section" id="related-section" style="display: none; padding-bottom: 0;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Related Products</h2>
+            <p class="section-subtitle">More items you might like in this category</p>
+          </div>
+        </div>
+        <div class="products-grid" id="related-products-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/product-details.js"></script>
+</body>
+</html>

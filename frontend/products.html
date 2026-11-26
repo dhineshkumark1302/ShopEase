@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products – ShopEase</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main class="section" style="padding-top: 28px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title" id="catalog-heading">All Products</h1>
+          <p class="section-subtitle" id="catalog-count">Loading catalog...</p>
+        </div>
+      </div>
+
+      <!-- Category Filter & Sort Toolbar -->
+      <div class="toolbar">
+        <div class="filter-pills" id="category-pills">
+          <button type="button" class="filter-pill active" data-category="All">All</button>
+        </div>
+        <div class="toolbar-controls">
+          <input
+            type="search"
+            id="local-search-input"
+            class="form-control"
+            style="width: 220px;"
+            placeholder="Filter by keyword..."
+            aria-label="Filter products by keyword"
+          />
+          <select id="sort-select" class="form-select" aria-label="Sort products">
+            <option value="newest">Sort: Newest First</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating">Customer Rating</option>
+            <option value="discount">Biggest Discount</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase – Modern E-commerce Shopping Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">⚡ MEGA SEASON SALE • UP TO 30% OFF</span>
+          <h1>Smart Shopping, <span>Elevated Everyday</span> Essentials.</h1>
+          <p>
+            Discover curated electronics, minimalist fashion, smart home gear, and fitness favorites with lightning-fast delivery and verified quality.
+          </p>
+          <div class="hero-cta">
+            <a href="products.html" class="btn btn-primary btn-lg">Shop All Products →</a>
+            <a href="#featured-section" class="btn btn-outline-light btn-lg">Explore Featured</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>10,000+</strong>
+              <span>Happy Customers</span>
+            </div>
+            <div class="hero-metric">
+              <strong>4.8 ★</strong>
+              <span>Verified Store Rating</span>
+            </div>
+            <div class="hero-metric">
+              <strong>24/7</strong>
+              <span>Order Tracking & Support</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" id="hero-showcase">
+          <div class="hero-mini-card">
+            <img src="/assets/images/headphones.svg" alt="Wireless ANC Headphones" />
+            <h4>AeroPulse ANC Headphones</h4>
+            <span class="mini-price">$149.99</span>
+          </div>
+          <div class="hero-mini-card">
+            <img src="/assets/images/smartwatch.svg" alt="ChronoFit Smartwatch" />
+            <h4>ChronoFit Pro Watch</h4>
+            <span class="mini-price">$189.00</span>
+          </div>
+          <div class="hero-mini-card">
+            <img src="/assets/images/sneakers.svg" alt="Velocity Running Sneakers" />
+            <h4>Velocity Air Sneakers</h4>
+            <span class="mini-price">$89.99</span>
+          </div>
+          <div class="hero-mini-card">
+            <img src="/assets/images/backpack.svg" alt="Nomad Leather Backpack" />
+            <h4>Nomad Tech Backpack</h4>
+            <span class="mini-price">$94.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Highlights -->
+    <section class="trust-bar">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">🚚</div>
+          <div>
+            <h4>Free Express Shipping</h4>
+            <p>On all orders above $100</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🔒</div>
+          <div>
+            <h4>Secure Checkout</h4>
+            <p>JWT-protected user sessions</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">↩️</div>
+          <div>
+            <h4>Easy 14-Day Returns</h4>
+            <p>Hassle-free replacement policy</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">⭐</div>
+          <div>
+            <h4>Curated Top Brands</h4>
+            <p>Quality checked inventory</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Categories -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">Browse top departments tailored to your lifestyle</p>
+          </div>
+          <a href="products.html" class="btn btn-outline btn-sm">View Full Catalog →</a>
+        </div>
+        <div class="categories-grid" id="categories-grid">
+          <a href="products.html?category=Electronics" class="category-card">
+            <div class="category-emoji">🎧</div>
+            <h3>Electronics</h3>
+            <span>Audio & Gadgets</span>
+          </a>
+          <a href="products.html?category=Fashion" class="category-card">
+            <div class="category-emoji">👟</div>
+            <h3>Fashion</h3>
+            <span>Apparel & Footwear</span>
+          </a>
+          <a href="products.html?category=Home%20%26%20Living" class="category-card">
+            <div class="category-emoji">☕</div>
+            <h3>Home & Living</h3>
+            <span>Decor & Brew</span>
+          </a>
+          <a href="products.html?category=Accessories" class="category-card">
+            <div class="category-emoji">🎒</div>
+            <h3>Accessories</h3>
+            <span>Bags & Eyewear</span>
+          </a>
+          <a href="products.html?category=Beauty%20%26%20Health" class="category-card">
+            <div class="category-emoji">✨</div>
+            <h3>Beauty & Health</h3>
+            <span>Daily Skincare</span>
+          </a>
+          <a href="products.html?category=Sports%20%26%20Fitness" class="category-card">
+            <div class="category-emoji">🧘</div>
+            <h3>Sports & Fitness</h3>
+            <span>Active Essentials</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section" id="featured-section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Handpicked top-rated items with special seasonal savings</p>
+          </div>
+          <a href="products.html" class="btn btn-outline btn-sm">Browse All →</a>
+        </div>
+        <div class="products-grid" id="featured-products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Mid-Page Promotional Banner -->
+    <section class="section" style="padding-top: 8px; padding-bottom: 16px;">
+      <div class="container">
+        <div class="promo-banner">
+          <div>
+            <h2>Upgrade Your Workspace & Everyday Carry</h2>
+            <p>Enjoy instant discounts up to 30% across Electronics, Accessories, and Home & Living. Stock moves fast!</p>
+          </div>
+          <a href="products.html?sort=discount" class="btn btn-primary btn-lg">Explore Top Deals →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Products -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Trending Now</h2>
+            <p class="section-subtitle">Most loved items by ShopEase shoppers this week</p>
+          </div>
+          <a href="products.html?sort=rating" class="btn btn-outline btn-sm">Top Rated →</a>
+        </div>
+        <div class="products-grid" id="trending-products-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
